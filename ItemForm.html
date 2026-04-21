@@ -1,0 +1,28 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Seller/header.html' %}
+
+    {% block content %}
+    <div style="padding-left: 560px; padding-top: 100px;">
+        <header style="color: blue; padding-left: 160px;">Item form</header>
+    <form method="post" action="" autocomplete="" style="width: 400px" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.ItemName |as_crispy_field}}
+         
+        {{form.CategoryId |as_crispy_field}}
+        {{form.SubCategoryId |as_crispy_field}}
+        {{form.SellerId |as_crispy_field}}
+        
+        {{form.Img |as_crispy_field}}
+        {{form.Price |as_crispy_field}}
+        {{form.Duration |as_crispy_field}}
+         
+        
+        <input type="submit" name="submit" value="save">
+        
+    </form>
+    </div>
+
+    {% endblock content %}
+{% include 'Seller/footer.html' %}
+

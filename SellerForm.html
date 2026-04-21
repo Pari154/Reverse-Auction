@@ -1,0 +1,14 @@
+{%load static %}
+{% include 'header.html' %}
+    {% block content %}
+    <div style="padding-left: 600px">
+    <form method="post" action="" autocomplete="" enctype="multipart/form-data"> 
+        {% csrf_token %}
+        {{form}}
+        <input type="submit" name="submit" value="save">
+
+    </form>
+    </div>
+
+    {% endblock content %}
+    {% include 'footer.html' %}

@@ -1,0 +1,72 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Admin/header.html' %}
+<div align="center" style="padding-top: 100px;">
+    <div class="">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 ml-auto mr-auto text-center">
+                    {% block content %}
+                    <table class="table table-borderless">
+
+
+
+                        <thead class="border-bottom font-weight-bold">
+                            <tr>
+                                <th>Seller Id</th>
+                                <th>Seller Name</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Username</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>StateId</th>
+                                <th>CityId</th>
+                                <th>Image</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for list in SellerList %}
+                            <tr>
+                                <td>{{ list.SellerId }}</td>
+                                <td>{{ list.SellerName }}</td>
+                                <td>{{ list.CompanyName }}</td>
+                                <td>{{ list.Email }}</td>
+                                <td>{{ list.Username }}</td>
+                                <td>{{ list.Phone }}</td>
+                                <td>{{ list.Address }}</td>
+                                <td>{{ list.StateId }}</td>
+                                <td>{{ list.CityId }}</td>
+                                <td><img src="{{ list.Img.url }}" width="100px" height="70px"></td>
+                                <td>{{ list.Description }}</td>
+                                <td>{{ list.Status }}</td>
+                                <td><a href="{% url 'SellerTransUpdate' list.SellerId %}"
+                                        class="btn btn-outline-success">Update</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                    {% endblock content%}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- End QT -->
+
+<!-- Start Menu -->
+
+<!-- End Menu -->
+
+<!-- Start Gallery -->
+
+<!-- Start Contact info -->
+
+{% include 'Admin/footer.html' %}

@@ -1,0 +1,16 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Admin/header.html' %}
+
+    {% block content %}
+    <div style="padding-left: 560px; padding-top: 100px;">
+        <header style="color: blue; padding-left: 160px;">Bank form</header>
+    <form method="post" action="" autocomplete="" style="width: 400px">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" name="submit" value="save">
+    </form>
+    </div>
+
+    {% endblock content %}
+{% include 'Admin/footer.html' %}

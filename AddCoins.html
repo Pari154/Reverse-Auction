@@ -1,0 +1,27 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Client/header.html' %}
+{% block content %}
+<div class="form-container">
+  <form method="post" class="payment-form">
+    {% csrf_token %}
+
+    <h2>Add Coins</h2>
+
+    <div class="form-group">
+      {{form.TotalCoin|as_crispy_field}}
+    </div>
+
+    <div class="qr-section">
+      <p>Scan & Pay</p>
+      <img src="{% static 'assets/img/QRCode.jpeg' %}" alt="QR Code" height="100" width="100">
+    </div>
+
+    <button type="submit" class="btn-submit">Save</button>
+  </form>
+
+  <a href="{% url 'PaymentTrans' %}" class="payment-link">Make Payment</a>
+</div>
+{% endblock content %}
+
+{% include 'Client/footer.html' %}

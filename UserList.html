@@ -1,0 +1,54 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Client/header.html' %}
+<div class="">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 ml-auto text-center">
+                {% block content %}
+                <table class ="table table-borderless">
+                    <thread class="border-bottom font-weight-bold">
+                        <tr>
+
+                            <th>Buyer Id</th>
+                            <th> Buyer Name</th>
+                            <th>Email</th>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Image</th>
+                            <th>Phone</th>
+                            <th>IsActivated</th>
+
+                           
+                            <th> <a href="{% url 'UserTrans'%}" class="btn btn-outline-success">ADD New</a></th>
+                            </tr>
+                            </thread>
+                            <tbody>
+                                {% for list in UserList %}
+                                <Tr>
+                                        <Td> {{list.BuyerId}}</Td>
+                                        <Td> {{list.BuyerName}}</Td>
+                                    
+                                        <Td><img src="{{list.Img.url}}" width="100px" height="100px"></Td>
+                                        <Td>{{list.Email}}</Td>
+                                        <Td>{{list.UserName}}</Td>
+                                        <Td>{{list.Password}}</Td>
+                                        <Td>{{list.Phone}}</Td>
+                                        <Td>{{list.IsActivated}}</Td>
+
+
+
+                                     <Td> <a href ="{% url 'UserTrans' list.BuyerId %}"class="btn btn-outline-success">Update</a></Td >
+                                        <td>
+                                            </Td>
+                                           
+
+                                </Tr>
+                                {% endfor %}
+                            </tbody>
+                </table>
+                {% include 'client/footer.html' %}
+                {% endblock content %}
+            </div>
+        </div>
+    </div>

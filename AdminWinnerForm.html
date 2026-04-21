@@ -1,0 +1,65 @@
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% include 'Admin/header.html' %}
+
+{% block content %}
+
+<div style="padding-top: 100px; margin-left: 600px;">
+    <h2>Bidding Form</h2>
+
+    <form method="POST" action="{% url 'WinnerTranss' %}">
+        {% csrf_token %}
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <!-- Hidden item id -->
+        <input type="hidden" name="ItemId" value="{{ ItemId }}">
+
+        <!-- Item Name display -->
+        <p>
+            <label for="ItemName">Item Name:</label>
+            <input type="text" id="ItemName" name="ItemName" value="{{ ItemName }}" readonly>
+        </p>
+
+        <!-- Hidden user name -->
+        <input type="hidden" name="User" value="{{ BuyerName }}">
+
+        <!-- User display -->
+        <p>
+            <label for="UserName">User:</label>
+            <input type="text" id="UserName" name="UserName" value="{{ BuyerName }}" readonly>
+        </p>
+
+        <!-- Hidden date -->
+        <input type="hidden" name="TDate" value="{{ Date|date:'Y-m-d' }}">
+
+        <!-- Date display -->
+        <p>
+            <label for="DisplayDate">Date:</label>
+            <input type="text" id="DisplayDate" name="DisplayDate" value="{{ Date|date:'Y-m-d' }}" readonly>
+        </p>
+
+        <!-- Bid Amount -->
+        <p>
+            <label for="Coin">Bid Amount:</label>
+            <input type="number" id="Coin" name="Coin" value="{{ BidCoin }}">
+        </p>
+
+        <!-- Submit -->
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+        <!-- Message -->
+        <p>
+           
+
+           
+
+    </form>
+</div>
+
+{% endblock content %}

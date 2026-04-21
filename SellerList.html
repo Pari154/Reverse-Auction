@@ -1,0 +1,71 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Seller/header.html' %}
+<div class="">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 ml-auto text-center">
+                {% block content %}
+                <table class ="table table-borderless">
+                    <thread class="border-bottom font-weight-bold">
+                        <tr>
+
+                            <th>SellerId</th>
+                            <th>SellerName</th>
+                            <th>ComapanyName</th>
+                            <th>Email</th>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Image</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Address</th>
+                            <th>StateId</th>
+                            <th>CityId</th>
+
+
+                            
+
+
+                           
+                            <th> <a href="{% url 'SellerTrans'%}" class="btn btn-outline-success">ADD New</a></th>
+                            </tr>
+                            </thread>
+                            <tbody>
+                                {% for list in SellerList %}
+                                <Tr>
+                                        <Td> {{list.SellerId}}</Td>
+                                        <Td> {{list.SellerName}}</Td>
+                                    
+                                        <Td><img src="{{list.Img.url}}" width="100px" height="100px"></Td>
+                                        <Td>{{list.Email}}</Td>
+                                        <Td>{{list.UserName}}</Td>
+                                        <Td>{{list.Password}}</Td>
+                                        <Td>{{list.Phone}}</Td>
+                                        <Td>{{list.Status}}</Td>
+                                        <Td>{{list.CompanyName}}</Td>
+                                        <Td>{{list.Description}}</Td>
+                                        <Td>{{list.Address}}</Td>
+                                        <Td>{{list.CityId}}</Td>
+                                        <Td>{{list.StateId}}</Td>
+                                        
+                                        
+
+
+
+
+                                     <Td> <a href ="{% url 'SellerTrans' list.SellerId %}"class="btn btn-outline-success">Update</a></Td >
+                                        <td>
+                                            </Td>
+                                           
+
+                                </Tr>
+                                {% endfor %}
+                            </tbody>
+                </table>
+                {% include 'Seller/footer.html' %}
+                {% endblock content %}
+            </div>
+        </div>
+    </div>

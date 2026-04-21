@@ -1,0 +1,136 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .login-container {
+      width: 350px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .login-container h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .field input[type="text"],
+    .field input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .radio-group {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background: #2ecc71;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background: #27ae60;
+    }
+
+    .show-password {
+      cursor: pointer;
+      font-size: 12px;
+      color: #3498db;
+      float: right;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form method="POST" action="" autocomplete="off">
+    {% csrf_token %}
+
+    <!-- User Type -->
+    <div class="radio-group">
+      <label><input type="radio" name="User" value="Admin" required> Admin</label>
+      <label><input type="radio" name="User" value="User"> User</label>
+      <label><input type="radio" name="User" value="Seller"> Seller</label>
+    </div>
+
+    <!-- Username -->
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="Username" required placeholder="Enter username">
+    </div>
+
+    <!-- Password -->
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" name="password" required placeholder="Enter password">
+      <span class="show-password" onclick="togglePassword()">Show</span>
+    </div>
+
+    <!-- Submit -->
+    <div class="field">
+      <input type="submit" value="Login" class="login-btn">
+    </div>
+
+  </form>
+</div>
+
+{% include 'Loginfooter.html' %}
+
+<script>
+  function togglePassword() {
+    const pass = document.getElementById("password");
+    if (pass.type === "password") {
+      pass.type = "text";
+    } else {
+      pass.type = "password";
+    }
+  }
+</script>
+
+</body>
+</html>

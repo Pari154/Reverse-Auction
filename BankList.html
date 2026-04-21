@@ -1,0 +1,49 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Admin/header.html' %}
+<div class="">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 ml-auto text-center">
+                {% block content %}
+                <table class ="table table-borderless">
+                    <thread class="border-bottom font-weight-bold">
+                        <tr>
+                            <th>Bank Id</th>
+                            <th> Bank Name</th>
+                            <th> <a href="{% url 'BankTrans'%}" class="btn btn-outline-success">ADD New</a></th>
+                            </tr>
+                            </thread>
+                            <tbody>
+                                {% for list in BankList %}
+                                <Tr>
+                                    <Td> {{list.BankId}}</Td>
+                                     <Td> {{list.BankName}}</Td>
+                                     <Td> <a href ="{% url 'BankTrans' list.BankId %}"class="btn btn-outline-success">Update</a></Td >
+                                        <td>
+                                            </Td>
+                                </Tr>
+                                {% endfor %}
+                            </tbody>
+                </table>
+                {% endblock content %}
+            </div>
+        </div>
+    </div>
+</div>
+<!--END QT-->
+<!--Start Menu-->
+<!--End Menu-->
+<!--Start Gallary-->
+<!--Start Contact info-->
+{% include 'Admin/footer.html'%}
+
+
+
+
+
+
+                            
+            
+
+        

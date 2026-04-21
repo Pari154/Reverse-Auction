@@ -1,0 +1,40 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Client/header.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 100vh; padding-top: 100px;">
+    <div style="width: 400px;">
+        <header style="color: blue; text-align: center; margin-bottom: 20px;">Bidding form</header>
+        <form method="POST" action="{% url 'BiddingTranss' %}" style="display: flex; flex-direction: column; align-items: center;">
+            {% csrf_token %}
+            {% if msg %}
+                <p style="color: red; text-align: center; margin-bottom: 20px;">{{ msg }}</p>
+            {% endif %}
+            
+            <label for="PendingCoin" style="margin-bottom: 10px; color: red; font-weight: bold;">Pending Coin:</label>
+            <input type="text" id="PendingCoin" name="PendingCoin" value="{{ PendingCoin }}" readonly style="width: 100%; padding: 8px; margin-bottom: 15px;">
+            
+            <label for="ItemName" style="margin-bottom: 10px;">Item ID:</label>
+            <input type="text" id="ItemName" name="ItemId" value="{{ ItemId }}" readonly style="width: 100%; padding: 8px; margin-bottom: 15px;">
+            
+            <label for="UserName" style="margin-bottom: 10px;">User Name:</label>
+            <input type="text" id="UserName" name="User" value="{{ request.session.User }}" readonly style="width: 100%; padding: 8px; margin-bottom: 15px;">
+            
+            <label for="TodayDate" style="margin-bottom: 10px;">Date:</label>
+            <input type="text" id="TodayDate" name="TDate" value="{{ TDate }}" readonly style="width: 100%; padding: 8px; margin-bottom: 15px;">
+            
+            <label for="coin" style="margin-bottom: 20px;">Bid Coin:</label>
+            <input type="number" id="coin" name="Coin" style="width: 100%; padding: 8px; margin-bottom: 20px;">
+            
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <input type="submit" value="Submit" class="btn btn-primary">
+                {% if msg == "Insufficient Coin" %}
+                    <a href="{% url 'AddCoins' %}" class="btn btn-primary">Buy Coins</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% include 'Client/footer.html' %}
+{% endblock content %}

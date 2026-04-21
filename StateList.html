@@ -1,0 +1,47 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'Admin/header.html' %}
+<div class="">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 ml-auto text-center">
+                {% block content %}
+                <table class ="table table-borderless">
+                    <thread class="border-bottom font-weight-bold">
+                        <tr>
+                            <th>State Id</th>
+                            <th> State Name</th>
+                            <th> <a href="{% url 'StateTrans'%}" class="btn btn-outline-success">ADD New</a></th>
+                            </tr>
+                            </thread>
+                            <tbody>
+                                {% for list in StateList %}
+                                <Tr>
+                                    <Td> {{list.StateId}}</Td>
+                                     <Td> {{list.StateName}}</Td>
+                                     <Td> <a href ="{% url 'StateTrans' list.StateId %}"class="btn btn-outline-success">Update</a></Td >
+                                          <Td> <a href ="{% url 'StateTrans' list.StateId %}"class="btn btn-outline-success">Delete</a></Td >
+                                        <td>
+                                            </Td>
+                                            <Td>
+                                <a href="{% url 'StateDelete' list.StateId %}" class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this state?');">
+                                    Delete
+                                </a>
+                                </Td>
+                                </Tr>
+                                {% endfor %}
+                            </tbody>
+                </table>
+                {% endblock content %}
+            </div>
+        </div>
+    </div>
+</div>
+<!--END QT-->
+<!--Start Menu-->
+<!--End Menu-->
+<!--Start Gallary-->
+<!--Start Contact info-->
+{% include 'Admin/footer.html'%}
+

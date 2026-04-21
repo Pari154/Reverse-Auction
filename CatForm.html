@@ -1,0 +1,12 @@
+{%load static %}
+{% include 'Admin/header.html' %}
+    {% block content %}
+    <form method="post" action="" autocomplete="">
+        {% csrf_token %}
+        {{form}}
+        <input type="submit" name="submit" value="save">
+
+    </form>
+
+    {% endblock content %}
+{% include 'Admin/footer.html' %}

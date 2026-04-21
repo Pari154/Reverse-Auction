@@ -1,0 +1,63 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% include 'header.html' %}
+<div class="">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 ml-auto text-center">
+                {% block content %}
+                <table class ="table table-borderless">
+                    <thread class="border-bottom font-weight-bold">
+                        <tr>
+
+                            <th>Item Id</th>
+                            <th> Item Name</th>
+                            <th> Category</th>
+                            <th>Sub Category</th>
+                            <th>Seller Name</th>
+                            <th>Image</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>StartDate</th>
+                            <th>EndDate</th>
+
+                            <th> <a href="{% url 'ItemTrans'%}" class="btn btn-outline-success">ADD New</a></th>
+                            </tr>
+                            </thread>
+                            <tbody>
+                                {% for list in ItemList %}
+                                <Tr>
+                                    <Td> {{list.ItemId}}</Td>
+                                     <Td> {{list.ItemName}}</Td>
+                                     <Td>{{list.CategoryId.CategoryName}}</Td>
+                                     <Td>{{list.SubCategoryId.SubCategoryName}}</Td>
+                                      <Td>{{list.SellerId.SellerName}}</Td>
+                                      <Td>{{list.SellerId.SellerName}}</Td>
+                                      <Td><img src="{{list.Img.url}}" width="100px" height="100px"></Td>
+                                      <Td>{{list.Price}}</Td>
+                                      <Td>{{list.Duration}}</Td>
+                                      <Td>{{list.Status}}</Td>
+                                       <Td>{{list.StartDate}}</Td>
+                                        <Td>{{list.EndDate}}</Td>
+
+                                     <Td> <a href ="{% url 'ItemTrans' list.ItemId %}"class="btn btn-outline-success">Update</a></Td >
+                                        <td>
+                                            </Td>
+                                           
+
+                                </Tr>
+                                {% endfor %}
+                            </tbody>
+                </table>
+                {% endblock content %}
+            </div>
+        </div>
+    </div>
+</div>
+<!--END QT-->
+<!--Start Menu-->
+<!--End Menu-->
+<!--Start Gallary-->
+<!--Start Contact info-->
+{% include 'footer.html'%}
